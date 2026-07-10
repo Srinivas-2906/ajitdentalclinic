@@ -1,20 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Phone, Clock, Mail, HelpCircle } from "lucide-react";
+import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Denta Care | Murali Nagar, Visakhapatnam" },
+      { title: "Contact Denta Care | Muralinagar, Visakhapatnam" },
       {
         name: "description",
         content:
-          "Contact Denta Care Dental Clinic in Murali Nagar, Visakhapatnam. Address, clinic hours, phone number and appointment request form.",
+          "Contact Denta Care Dental Clinic in Muralinagar, Visakhapatnam. Address, clinic hours, phone number and appointment request form.",
       },
       { property: "og:title", content: "Contact Denta Care" },
       {
         property: "og:description",
         content:
-          "Address, hours and phone number for Denta Care Dental Clinic in Murali Nagar, Visakhapatnam.",
+          "Address, hours and phone number for Denta Care Dental Clinic in Muralinagar, Visakhapatnam.",
       },
     ],
   }),
@@ -53,10 +54,12 @@ function Contact() {
     <>
       <section className="border-b border-border" style={{ background: "var(--gradient-hero)" }}>
         <div className="page-container pb-12 pt-10 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-16">
-          <span className="eyebrow text-primary">Contact</span>
-          <h1 className="display-xl mt-3 max-w-3xl">
-            Visit, call, or message — <em className="font-normal italic text-primary">we’ll help you.</em>
-          </h1>
+          <Reveal immediate>
+            <span className="eyebrow text-primary">Contact</span>
+            <h1 className="display-xl mt-3 max-w-3xl">
+              Visit, call, or message — <em className="font-normal italic text-primary">we’ll help you.</em>
+            </h1>
+          </Reveal>
         </div>
       </section>
 
@@ -71,7 +74,7 @@ function Contact() {
                   "Denta Care Dental Clinic",
                   "#39-11-70, 1st Floor, Shankar Plaza,",
                   "Muralinagar, Visakhapatnam",
-                  "Landmark: Shankar Plaza.",
+                  "Landmark: Shankar Plaza",
                 ],
               },
               {
@@ -85,23 +88,27 @@ function Contact() {
                 lines: ["WhatsApp / Call: 6301433852", "Consultation fee: ₹300"],
               },
               { icon: Mail, t: "Email", lines: ["ajitdentacare@gmail.com"] },
-            ].map((b) => (
-              <div key={b.t} className="flex gap-4 rounded-2xl border border-border bg-card p-5 sm:gap-5 sm:p-6">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground sm:h-12 sm:w-12">
-                  <b.icon className="h-5 w-5 sm:h-6 sm:w-6" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg">{b.t}</h3>
-                  <div className="mt-1 space-y-0.5 text-sm text-muted-foreground">
-                    {b.lines.map((l) => (
-                      <div key={l}>{l}</div>
-                    ))}
+            ].map((b, i) => (
+              <Reveal key={b.t} delayMs={i * 60}>
+                <div className="flex gap-4 rounded-2xl border border-border bg-card p-5 sm:gap-5 sm:p-6">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground sm:h-12 sm:w-12">
+                    <b.icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg">{b.t}</h3>
+                    <div className="mt-1 space-y-0.5 text-sm text-muted-foreground">
+                      {b.lines.map((l) => (
+                        <div key={l}>{l}</div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
+          <div className="h-fit self-start lg:sticky lg:top-24">
+          <Reveal delayMs={80} direction="left">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -123,7 +130,7 @@ function Contact() {
               const waUrl = `https://wa.me/916301433852?text=${encodeURIComponent(text)}`;
               window.open(waUrl, "_blank", "noopener,noreferrer");
             }}
-            className="h-fit rounded-[1.75rem] border border-border bg-card p-6 sm:rounded-[2rem] sm:p-8 lg:sticky lg:top-24 lg:p-10"
+            className="h-fit rounded-[1.75rem] border border-border bg-card p-6 sm:rounded-[2rem] sm:p-8 lg:p-10"
           >
             <h2 className="font-display text-2xl text-foreground">Request an appointment</h2>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -164,26 +171,30 @@ function Contact() {
               </button>
             </div>
           </form>
+          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="bg-secondary/50">
         <div className="page-container section-y-sm">
-          <div className="text-center">
+          <Reveal className="text-center">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <HelpCircle className="h-4 w-4" /> FAQ
             </span>
             <h2 className="display-lg mt-3">FAQ</h2>
-          </div>
+          </Reveal>
           <div className="mx-auto mt-8 max-w-4xl divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card sm:mt-12">
-            {faqs.map((f) => (
-              <details key={f.q} className="group p-5 sm:p-6">
+            {faqs.map((f, i) => (
+              <Reveal key={f.q} delayMs={i * 40}>
+                <details className="group p-5 sm:p-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-medium text-foreground sm:text-base">
                   {f.q}
                   <span className="text-primary transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-              </details>
+                </details>
+              </Reveal>
             ))}
           </div>
         </div>

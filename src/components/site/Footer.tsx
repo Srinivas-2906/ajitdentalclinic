@@ -13,8 +13,8 @@ export function Footer() {
             <span className="font-display text-lg">Denta Care</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Compassionate, expert dental care in MuraliNagar, Visakhapatnam — led by Dr. D. Ajit, BDS,
-            MDS.
+            Compassionate, expert dental care in Muralinagar, Visakhapatnam — led by Dr. D. Ajit,
+            BDS, MDS.
           </p>
         </div>
         <div>

@@ -66,18 +66,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Denta Care Dental Clinic | Dentist in Murali Nagar, Visakhapatnam" },
+      { title: "Denta Care Dental Clinic | Dentist in Muralinagar, Visakhapatnam" },
       {
         name: "description",
         content:
-          "Denta Care Dental Clinic in Murali Nagar, Visakhapatnam. Dr. D. Ajit (BDS, MDS). Cleanings, fillings, RCT, dentures, aligners and cosmetic dentistry. ₹300 consultation.",
+          "Denta Care Dental Clinic in Muralinagar, Visakhapatnam. Dr. D. Ajit (BDS, MDS). Cleanings, fillings, RCT, dentures, aligners and cosmetic dentistry. ₹300 consultation.",
       },
       { name: "author", content: "Denta Care" },
       { property: "og:title", content: "Denta Care Dental Clinic · Visakhapatnam" },
       {
         property: "og:description",
         content:
-          "Dentist in Murali Nagar, Visakhapatnam. Dr. D. Ajit (BDS, MDS). Dental cleaning, fillings, RCT, dentures, aligners and cosmetic dentistry.",
+          "Dentist in Muralinagar, Visakhapatnam. Dr. D. Ajit (BDS, MDS). Dental cleaning, fillings, RCT, dentures, aligners and cosmetic dentistry.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
